@@ -21,13 +21,15 @@ struct ContentView: View {
                         }) {
                             HStack {
                                 Text(name)
-                                    .font(.system(size: 18, weight: .regular))
+                                    .font(.body)
+                                    .fixedSize(horizontal: false, vertical: true)
                                 
                                 Spacer()
                                 
                                 Image(systemName: "chevron.right")
-                                    .font(.system(size: 16, weight: .bold))
+                                    .font(.subheadline.weight(.bold))
                                     .foregroundColor(Color.gray)
+                                    .accessibilityHidden(true)
                             }
                             .padding()
                         }
@@ -67,7 +69,23 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView()
+        Group {
+            ContentView()
+                .dynamicTypeSize(.medium)
+                .previewDisplayName("ContentView - Medium")
+            
+            ContentView()
+                .dynamicTypeSize(.accessibility5)
+                .previewDisplayName("ContentView - AX5")
+            
+            SheetContent(closeAction: {})
+                .dynamicTypeSize(.medium)
+                .previewDisplayName("SheetContent - Medium")
+            
+            SheetContent(closeAction: {})
+                .dynamicTypeSize(.accessibility5)
+                .previewDisplayName("SheetContent - AX5")
+        }
     }
 }
 
@@ -79,7 +97,8 @@ struct SheetContent: View {
         VStack(alignment: .leading) {
             HStack {
                 Text("Sheet Heading")
-                    .font(.system(size: 18, weight: .bold))
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 Spacer()
                 
@@ -87,47 +106,59 @@ struct SheetContent: View {
                     closeAction()
                 }) {
                     Image(systemName: "xmark")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.headline)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Close")
             }
             .padding(.horizontal)
             .padding(.top)
             
-            Spacer()
-            
-            VStack(alignment: .leading, spacing: 20) {
-                Text("Sender")
-                    .font(.headline)
-                Text("555-5555-5555")
-                
-                Text("Amount")
-                    .font(.headline)
-                HStack {
-                    Text("$")
-                    TextField("", text: $amountText)
-                        .keyboardType(.decimalPad)
-                        .frame(width: 100)
-                        .multilineTextAlignment(.trailing)
-                        .foregroundColor(Color.gray)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
+            ScrollView(.vertical) {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("Sender")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("555-5555-5555")
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    Text("Amount")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Text("$")
+                        TextField("Amount", text: $amountText)
+                            .keyboardType(.decimalPad)
+                            .frame(minWidth: 100, maxWidth: .infinity)
+                            .multilineTextAlignment(.trailing)
+                            .foregroundColor(Color.gray)
+                            .textFieldStyle(RoundedBorderTextFieldStyle())
+                    }
+                    .font(.title2)
+                    
+                    Text("Status")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Your payment was sent on March and is waiting to be received.")
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    Text("From")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Checking...123")
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    Text("Memo")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Happy Birthday")
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .font(.system(size: 24))
-                
-                Text("Status")
-                    .font(.headline)
-                Text("Your payment was sent on March and is waiting to be received.")
-                
-                Text("From")
-                    .font(.headline)
-                Text("Checking...123")
-                
-                Text("Memo")
-                    .font(.headline)
-                Text("Happy Birthday")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal)
+                .padding(.vertical)
             }
-            .padding(.horizontal)
-            
-            Spacer()
         }
         .padding()
     }
