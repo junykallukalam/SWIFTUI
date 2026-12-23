@@ -30,6 +30,30 @@ final class bottomsheetUITests: XCTestCase {
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
 
+    func testSheetCloseButtonAccessibilityAndDismissal() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let firstRowButton = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Juny")).firstMatch
+        XCTAssertTrue(firstRowButton.waitForExistence(timeout: 5), "Expected list row button to exist")
+        firstRowButton.tap()
+
+        let sheetHeading = app.staticTexts["Sheet Heading"]
+        XCTAssertTrue(sheetHeading.waitForExistence(timeout: 5), "Expected sheet heading to appear after tapping a list row")
+
+        let closeButton = app.buttons["Close"]
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 5), "Expected Close button to be accessible by label")
+        XCTAssertGreaterThanOrEqual(closeButton.frame.width, 44, "Close button width should be at least 44pt")
+        XCTAssertGreaterThanOrEqual(closeButton.frame.height, 44, "Close button height should be at least 44pt")
+
+        closeButton.tap()
+
+        let dismissed = NSPredicate(format: "exists == false")
+        expectation(for: dismissed, evaluatedWith: sheetHeading)
+        waitForExpectations(timeout: 5)
+        XCTAssertFalse(closeButton.exists, "Close button should no longer exist after dismissing the sheet")
+    }
+
     func testLaunchPerformance() throws {
         if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
             // This measures how long it takes to launch your application.

@@ -86,8 +86,11 @@ struct SheetContent: View {
                 Button(action: {
                     closeAction()
                 }) {
-                    Image(systemName: "xmark")
+                    Label("Close", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
                         .font(.system(size: 18, weight: .bold))
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
             }
             .padding(.horizontal)
