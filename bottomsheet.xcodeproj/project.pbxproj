@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		490497D129F1C654000AC5D8 /* bottomsheetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490497D029F1C654000AC5D8 /* bottomsheetApp.swift */; };
 		490497D329F1C654000AC5D8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490497D229F1C654000AC5D8 /* ContentView.swift */; };
+		490497FB29F1C655000AC5D8 /* AccessibleComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490497FA29F1C655000AC5D8 /* AccessibleComponents.swift */; };
 		490497D529F1C655000AC5D8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 490497D429F1C655000AC5D8 /* Assets.xcassets */; };
 		490497D829F1C655000AC5D8 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 490497D729F1C655000AC5D8 /* Preview Assets.xcassets */; };
 		490497E229F1C655000AC5D8 /* bottomsheetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490497E129F1C655000AC5D8 /* bottomsheetTests.swift */; };
@@ -37,6 +38,7 @@
 		490497CD29F1C654000AC5D8 /* bottomsheet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bottomsheet.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		490497D029F1C654000AC5D8 /* bottomsheetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = bottomsheetApp.swift; sourceTree = "<group>"; };
 		490497D229F1C654000AC5D8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		490497FA29F1C655000AC5D8 /* AccessibleComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibleComponents.swift; sourceTree = "<group>"; };
 		490497D429F1C655000AC5D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		490497D729F1C655000AC5D8 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		490497DD29F1C655000AC5D8 /* bottomsheetTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bottomsheetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -96,6 +98,7 @@
 			children = (
 				490497D029F1C654000AC5D8 /* bottomsheetApp.swift */,
 				490497D229F1C654000AC5D8 /* ContentView.swift */,
+				490497FA29F1C655000AC5D8 /* AccessibleComponents.swift */,
 				490497D429F1C655000AC5D8 /* Assets.xcassets */,
 				490497D629F1C655000AC5D8 /* Preview Content */,
 			);
@@ -258,6 +261,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				490497D329F1C654000AC5D8 /* ContentView.swift in Sources */,
+				490497FB29F1C655000AC5D8 /* AccessibleComponents.swift in Sources */,
 				490497D129F1C654000AC5D8 /* bottomsheetApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
