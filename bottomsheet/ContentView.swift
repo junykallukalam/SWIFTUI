@@ -102,9 +102,12 @@ struct SheetContent: View {
                 
                 Text("Amount")
                     .font(.headline)
+                    .accessibilityHidden(true)
                 HStack {
                     Text("$")
-                    TextField("", text: $amountText)
+                        .accessibilityHidden(true)
+                    TextField("Amount", text: $amountText)
+                        .accessibilityLabel("Amount in dollars")
                         .keyboardType(.decimalPad)
                         .frame(width: 100)
                         .multilineTextAlignment(.trailing)

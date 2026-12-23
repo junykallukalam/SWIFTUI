@@ -30,6 +30,28 @@ final class bottomsheetUITests: XCTestCase {
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
 
+    func testAmountFieldAccessibility() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let firstRow = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Juny")).firstMatch
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 5))
+        firstRow.tap()
+
+        let amountField = app.textFields["Amount in dollars"]
+        XCTAssertTrue(amountField.waitForExistence(timeout: 5))
+        XCTAssertEqual(amountField.value as? String, "100")
+
+        XCTAssertFalse(app.staticTexts["$"].exists)
+        XCTAssertFalse(app.staticTexts["Amount"].exists)
+
+        amountField.tap()
+        amountField.typeText("5")
+        let updatedValue = amountField.value as? String
+        XCTAssertNotEqual(updatedValue, "100")
+        XCTAssertTrue(updatedValue?.contains("5") ?? false)
+    }
+
     func testLaunchPerformance() throws {
         if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
             // This measures how long it takes to launch your application.
