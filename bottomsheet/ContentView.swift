@@ -16,20 +16,8 @@ struct ContentView: View {
             NavigationView {
                 List {
                     ForEach(names, id: \.self) { name in
-                        Button(action: {
+                        ContactListRow(name: name) {
                             isSheetShowing = true
-                        }) {
-                            HStack {
-                                Text(name)
-                                    .font(.system(size: 18, weight: .regular))
-                                
-                                Spacer()
-                                
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 16, weight: .bold))
-                                    .foregroundColor(Color.gray)
-                            }
-                            .padding()
                         }
                     }
                 }
@@ -78,8 +66,7 @@ struct SheetContent: View {
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                Text("Sheet Heading")
-                    .font(.system(size: 18, weight: .bold))
+                SectionHeading("Sheet Heading", font: .system(size: 18, weight: .bold))
                 
                 Spacer()
                 
@@ -96,34 +83,29 @@ struct SheetContent: View {
             Spacer()
             
             VStack(alignment: .leading, spacing: 20) {
-                Text("Sender")
-                    .font(.headline)
-                Text("555-5555-5555")
+                DetailRow(title: "Sender", value: "555-5555-5555")
                 
-                Text("Amount")
-                    .font(.headline)
-                HStack {
-                    Text("$")
-                    TextField("", text: $amountText)
-                        .keyboardType(.decimalPad)
-                        .frame(width: 100)
-                        .multilineTextAlignment(.trailing)
-                        .foregroundColor(Color.gray)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                EditableDetailRow(title: "Amount") {
+                    HStack {
+                        Text("$")
+                        TextField("", text: $amountText)
+                            .keyboardType(.decimalPad)
+                            .frame(width: 100)
+                            .multilineTextAlignment(.trailing)
+                            .foregroundColor(Color.gray)
+                            .textFieldStyle(RoundedBorderTextFieldStyle())
+                    }
+                    .font(.system(size: 24))
                 }
-                .font(.system(size: 24))
                 
-                Text("Status")
-                    .font(.headline)
-                Text("Your payment was sent on March and is waiting to be received.")
+                DetailRow(
+                    title: "Status",
+                    value: "Your payment was sent on March and is waiting to be received."
+                )
                 
-                Text("From")
-                    .font(.headline)
-                Text("Checking...123")
+                DetailRow(title: "From", value: "Checking...123")
                 
-                Text("Memo")
-                    .font(.headline)
-                Text("Happy Birthday")
+                DetailRow(title: "Memo", value: "Happy Birthday")
             }
             .padding(.horizontal)
             
